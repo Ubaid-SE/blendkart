@@ -34,16 +34,16 @@ const getTotalDisplay = () => {
   //  BOTH PRODUCTS + OTHER ITEMS
   if (products.length > 0 && others.length > 0) {
     if (hasFreeDelivery) {
-      return `Rs. ${productsTotal} + Market Price + FREE Delivery`;
+      return `Rs. ${productsTotal} + Market Price`;
     } else {
-      return `Rs. ${productsTotal} + Market Price + Delivery Charges 50-199(Based on Location)`;
+      return `Rs. ${productsTotal} + Market Price`;
     }
   }
 
   //  ONLY PRODUCTS
   else if (products.length > 0) {
     if (hasFreeDelivery) {
-      return `Rs. ${productsTotal} + FREE Delivery`;
+      return `Rs. ${productsTotal}`;
     } else {
       return `Rs. ${productsTotal} + Delivery Charges 50-199(Based on Location)`;
     }
@@ -65,7 +65,7 @@ const getTotalDisplay = () => {
       return;
     }
 
-    let message = `🛒 *New Order — Kisan Direct*\n\n`;
+    let message = `🛒 *New Order — BlendKart*\n\n`;
 
     if (products.length > 0) {
       message += `🍎 *Fruits & Vegetables*\n`;
@@ -103,7 +103,7 @@ const getTotalDisplay = () => {
     message += `\n📞 *Phone:* ${phone}`;
     message += `\n📍 *Address:* ${address}`;
 
-    const whatsappNumber = "923229404392";
+    const whatsappNumber = "923143111118";
     const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
     window.open(url, "_blank");
   };
@@ -201,39 +201,7 @@ const getTotalDisplay = () => {
         {/* ✅ SMART TOTAL — NaN kabhi nahi aayega */}
         <p className="font-semibold text-sm">
           Total: {getTotalDisplay()}
-        </p>
-
-        {/* ✅ FREE DELIVERY MESSAGE */}
-{products.length > 0 && (
-  <div className="mt-2">
-    {!hasFreeDelivery ? (
-      <div className="bg-orange-50 border border-orange-200 rounded-lg p-2">
-        <p className="text-xs text-orange-700 font-medium">
-          🚚 Add Rs. {remainingAmount} more to unlock FREE delivery
-        </p>
-
-        {/* PROGRESS BAR */}
-        <div className="w-full bg-orange-100 h-2 rounded-full mt-2 overflow-hidden">
-          <div
-            className="bg-green-500 h-2 rounded-full transition-all duration-500"
-            style={{
-              width: `${Math.min(
-                (productsTotal / freeDeliveryThreshold) * 100,
-                100
-              )}%`,
-            }}
-          ></div>
-        </div>
-      </div>
-    ) : (
-      <div className="bg-green-50 border border-green-200 rounded-lg p-2">
-        <p className="text-xs text-green-700 font-semibold">
-          🎉 You unlocked FREE delivery!
-        </p>
-      </div>
-    )}
-  </div>
-)}
+        </p>   
 
         <button
           onClick={handleOrder}
@@ -241,32 +209,6 @@ const getTotalDisplay = () => {
         >
           Checkout on WhatsApp
         </button>
-
-        {/* DELIVERY SLOTS */}
-       {/* DELIVERY SLOTS */}
-{products.length > 0 && (
-  <div className="bg-green-50 border border-green-200 rounded-lg p-2">
-    
-    <h3 className="text-xs font-semibold text-green-700 mb-1">
-      Delivery Schedule
-    </h3>
-
-    <div className="grid grid-cols-2 gap-1 text-[10px]">
-      <div className="border p-1 rounded text-center bg-white">
-        8 AM – 11 AM
-      </div>
-
-      <div className="border p-1 rounded text-center bg-white">
-        4 PM – 6 PM
-      </div>
-    </div>
-
-    <p className="text-[9px] text-gray-500 mt-1 leading-tight">
-      📌 Orders are delivered in time slots for efficiency except instant orders.
-    </p>
-
-  </div>
-)}
 
 
       </div>

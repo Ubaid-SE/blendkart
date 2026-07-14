@@ -1,15 +1,16 @@
+import { Link } from "react-router-dom";
 import { useCart } from "../context/CartContext";
-import logo from "../assets/Logo.png";
-import { FaShoppingCart, FaMapMarkerAlt, FaShieldAlt } from "react-icons/fa";
+import logo from "../assets/logo.png";
+import { FaShoppingCart, FaMapMarkerAlt, FaUserShield } from "react-icons/fa";
 import { FiSearch } from "react-icons/fi";
 
 // Category display label
 const getCategoryLabel = (cat) => {
   const labels = {
-    fruit: "Fruits",
-    vegetable: "Vegetables",
-    groceries: "Groceries",
-    homemade: "Home Made",
+    gadgets: "Gadgets",
+    kitchen: "Kitchen & Home",
+    electronics: "Electronics",
+    accessories: "Accessories",
   };
   return labels[cat] || cat.charAt(0).toUpperCase() + cat.slice(1);
 };
@@ -34,8 +35,8 @@ function Navbar({ setOpen, searchQuery, setSearchQuery, categories = [] }) {
         <div className="flex items-center gap-2 flex-shrink-0">
           <img src={logo} alt="Kisan Direct" className="h-10" />
           <div>
-            <h1 className="text-green-700 font-bold text-lg leading-none">KISAN DIRECT</h1>
-            <p className="text-xs text-gray-500">Farm Fresh To You</p>
+            <h1 className="text-green-700 font-bold text-lg leading-none">BlendKart</h1>
+            <p className="text-xs text-gray-500">Blend Anywhere, Anytime</p>
           </div>
         </div>
 
@@ -62,26 +63,26 @@ function Navbar({ setOpen, searchQuery, setSearchQuery, categories = [] }) {
         {/* RIGHT */}
         <div className="flex items-center gap-4 text-sm">
           <div className="hidden md:flex items-center gap-1 text-gray-600">
-            <FaMapMarkerAlt /> Faisalabad
+            <FaMapMarkerAlt /> Pakistan
           </div>
+        <div
+  className="relative cursor-pointer bg-green-50 hover:bg-green-600 text-green-700 hover:text-white p-3 rounded-full shadow-md transition-all duration-300 hover:scale-105"
+  onClick={() => setOpen(true)}
+>
+  <FaShoppingCart className="text-xl" />
 
-          {/* ADMIN PANEL BUTTON */}
-          <a
-            href="/admin"
-            className="hidden md:flex items-center gap-1.5 border border-green-600 text-green-700 px-3 py-1.5 rounded-lg text-sm font-medium hover:bg-green-50 transition-colors"
+  {cart.length > 0 && (
+    <span className="absolute -top-1 -right-1 bg-orange-500 text-white text-[10px] font-semibold min-w-[18px] h-[18px] flex items-center justify-center rounded-full shadow">
+      {cart.length}
+    </span>
+  )}
+</div>
+          <Link
+            to="/admin"
+            className="flex items-center gap-1 text-gray-600 hover:text-green-700 border border-gray-300 hover:border-green-600 rounded-full px-3 py-2.5 text-xs font-medium transition-colors"
           >
-            <FaShieldAlt className="text-green-600" />
-            Admin Panel
-          </a>
-
-          <div className="relative cursor-pointer" onClick={() => setOpen(true)}>
-            <FaShoppingCart className="text-xl" />
-            {cart.length > 0 && (
-              <span className="absolute -top-2 -right-2 bg-red-500 text-white text-[10px] px-1.5 rounded-full">
-                {cart.length}
-              </span>
-            )}
-          </div>
+            <FaUserShield /> <span className="hidden sm:inline">Admin</span>
+          </Link>
         </div>
       </div>
 
@@ -102,19 +103,8 @@ function Navbar({ setOpen, searchQuery, setSearchQuery, categories = [] }) {
         )}
       </div>
 
-      {/* MOBILE ADMIN PANEL LINK */}
-      <div className="flex md:hidden justify-center pb-2">
-        <a
-          href="/admin"
-          className="flex items-center gap-1.5 border border-green-600 text-green-700 px-3 py-1 rounded-lg text-xs font-medium hover:bg-green-50 transition-colors"
-        >
-          <FaShieldAlt className="text-green-600" />
-          Admin Panel
-        </a>
-      </div>
-
       {/*  DYNAMIC MENU — jo categories DB mein hain wahi buttons dikhenge */}
-      <div className="flex gap-1 overflow-x-auto text-sm px-6 pb-2 scrollbar-hide">
+      <div className="w-full rounded-full border border-gray-300 px-5 py-3 focus:ring-2 focus:ring-green-500 outline-none">
         {categories.map(cat => (
           <button
             key={cat}

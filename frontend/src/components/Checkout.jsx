@@ -41,7 +41,7 @@ function Checkout() {
       return;
     }
 
-    let message = `🛒 *New Order — Kisan Direct*\n\n`;
+    let message = `🛒 *New Order — BlendKart*\n\n`;
 
     if (products.length > 0) {
       message += `🍎 *Fruits & Vegetables*\n`;
@@ -73,7 +73,7 @@ function Checkout() {
     message += `\n📞 *Phone:* ${form.phone}`;
     message += `\n📍 *Address:* ${form.address}`;
 
-    const whatsappURL = `https://wa.me/923229404392?text=${encodeURIComponent(message)}`;
+    const whatsappURL = `https://wa.me/923143111118?text=${encodeURIComponent(message)}`;
     window.open(whatsappURL, "_blank");
 
     clearCart();
