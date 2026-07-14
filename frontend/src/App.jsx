@@ -1,3 +1,4 @@
+import { API_URL } from "./config";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Admin from "./pages/Admin";
 import { useState, useEffect } from "react";
@@ -45,7 +46,7 @@ function App() {
   const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
-    axios.get("http://localhost:5000/api/products")
+    axios.get(`${API_URL}/api/products`)
       .then(res => setProducts(res.data))
       .catch(err => console.log(err));
   }, []);
